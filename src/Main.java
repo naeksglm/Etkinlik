@@ -26,6 +26,7 @@ public class Main {
             etkinliklereKayitYaptir(etkinlikController);
         } catch (Exception e) {
             System.err.println("Veriler yüklenirken hata oluştu:"+e);
+            e.printStackTrace();
         }
 
 
@@ -50,11 +51,11 @@ public class Main {
     }
 
     private static void etkinliklereKayitYaptir(EtkinlikController etkinlikController) throws Exception{
-        for (int i = 1; i < 7; i++) {
+        for (int i = 6; i < 12; i++) {
             etkinlikController.etkinligeKayitOl(i+"","admin");
             etkinlikController.etkinligeKayitOl(i+"","kerems");
             etkinlikController.etkinligeKayitOl(i+"","muratp");
-            if(i==1)etkinlikController.etkinligeKayitOl(i+"","a");
+            if(i==6)etkinlikController.etkinligeKayitOl(i+"","a");
             etkinlikController.etkinligeKayitOl(i+"","b");
         }
     }

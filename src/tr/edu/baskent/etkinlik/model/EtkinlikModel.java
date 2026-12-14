@@ -95,10 +95,10 @@ public class EtkinlikModel  extends ModelAbstract {
 
 
     // Veriler ve Sorgular
+    protected final static ArrayList<EtkinlikModel> data = new ArrayList<EtkinlikModel>();
 
     public static void ekle(EtkinlikModel p_etkinlikModel) throws Exception{
-        for (Object o : data) {
-            EtkinlikModel e2 = (EtkinlikModel) o;
+        for (EtkinlikModel e2 : data) {
             if(e2.getEtkinlikId()==p_etkinlikModel.getEtkinlikId()) {
                 throw new Exception(p_etkinlikModel.getEtkinlikId()+"+ nolu etkinlik zaten tanımlı");
             }
@@ -107,8 +107,7 @@ public class EtkinlikModel  extends ModelAbstract {
     }
 
     public static void guncelle(EtkinlikModel p_etkinlikModel) throws Exception{
-        for (Object o : data) {
-            EtkinlikModel e2 = (EtkinlikModel) o;
+        for (EtkinlikModel e2 : data) {
             if(e2.getEtkinlikId()==p_etkinlikModel.getEtkinlikId()) {
                 data.set(data.indexOf(e2),p_etkinlikModel);
             }
@@ -117,8 +116,7 @@ public class EtkinlikModel  extends ModelAbstract {
     }
 
     public static void sil(EtkinlikModel p_etkinlikModel)  throws Exception {
-        for (Object o : data) {
-            EtkinlikModel e2 = (EtkinlikModel) o;
+        for (EtkinlikModel e2 : data) {
             if(e2.getEtkinlikId()==p_etkinlikModel.getEtkinlikId()) {
                 data.remove(e2);
                 return;
@@ -132,8 +130,7 @@ public class EtkinlikModel  extends ModelAbstract {
         ArrayList<EtkinlikModel> returnList = new ArrayList<EtkinlikModel>();
         if(p_baslangic.after(p_bitis))
             return returnList;
-        for (Object o : data) {
-            EtkinlikModel e = (EtkinlikModel) o;
+        for (EtkinlikModel e : data) {
             if(
                     (e.getEtkinlikZamani().equals(p_baslangic) || e.getEtkinlikZamani().after(p_baslangic))
                             && (e.getEtkinlikZamani().equals(p_bitis) || e.getEtkinlikZamani().before(p_bitis))
@@ -149,8 +146,7 @@ public class EtkinlikModel  extends ModelAbstract {
     }
 
     public static EtkinlikModel sorgula(int p_etkinlikId){
-        for (Object o : data) {
-            EtkinlikModel e = (EtkinlikModel) o;
+        for (EtkinlikModel e : data) {
             if(e.getEtkinlikId()==p_etkinlikId) {
                 return e;
             }
@@ -159,8 +155,7 @@ public class EtkinlikModel  extends ModelAbstract {
     }
 
     public static ArrayList<KullaniciModel> sorgulaKatilimciListesi(EtkinlikModel p_etkinlikModel){
-        for (Object o : data) {
-            EtkinlikModel e2 = (EtkinlikModel) o;
+        for (EtkinlikModel e2 : data) {
             if(e2.getEtkinlikId()==p_etkinlikModel.getEtkinlikId()) {
                 return e2.getKatilimciListesi();
             }
@@ -206,8 +201,7 @@ public class EtkinlikModel  extends ModelAbstract {
 
     public static int sorgulaToplamAktifKatilimciAdedi() {
         int toplam=0;
-        for (Object o : data) {
-            EtkinlikModel e = (EtkinlikModel) o;
+        for (EtkinlikModel e : data) {
             ArrayList<KullaniciModel> katilimciListesi = e.getKatilimciListesi();
             toplam += katilimciListesi.size();
         }

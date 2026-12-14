@@ -3,14 +3,13 @@ package tr.edu.baskent.etkinlik.model;
 import java.util.ArrayList;
 
 public abstract class ModelAbstract {
-    private static int ETKINLIK_ID_SAYACI=0;
-    protected final static ArrayList data = new ArrayList();
+    private static int ID_SAYAC=0;
 
     private int id=-1;
 
     protected ModelAbstract(){
-        ETKINLIK_ID_SAYACI++;
-        id=ETKINLIK_ID_SAYACI;
+        ID_SAYAC++;
+        id=ID_SAYAC;
     }
 
     public int getId() {

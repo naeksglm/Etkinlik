@@ -48,7 +48,8 @@ public class KullaniciModel extends ModelAbstract{
         return sifre;
     }
 
-    //Sorgular
+    //Veriler ve Sorgular
+    protected final static ArrayList<KullaniciModel> data = new ArrayList<KullaniciModel>();
 
     public static void ekle(KullaniciModel p_kullaniciModel) throws Exception{
         KullaniciModel k2 = sorgula(p_kullaniciModel.getKullaniciAdi());
@@ -69,8 +70,7 @@ public class KullaniciModel extends ModelAbstract{
     }
 
     public static KullaniciModel sorgula(String p_kullaniciAdi){
-        for (Object o : data) {
-            KullaniciModel k2 = (KullaniciModel) o;
+        for (KullaniciModel k2 : data) {
             if(k2.getKullaniciAdi().equals(p_kullaniciAdi)) {
                 return k2;
             }
