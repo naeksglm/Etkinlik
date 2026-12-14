@@ -4,6 +4,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.sql.Timestamp;
 
 public class EtkinlikKayitPanel extends JPanel {
     private AnaFrame v_anaFrame;
@@ -20,6 +21,7 @@ public class EtkinlikKayitPanel extends JPanel {
         setVisible(true);
         setLayout(new GridLayout(15,4,10,10));
         ekraniHazirla();
+        reset();
     }
 
     public void ekraniHazirla(){
@@ -71,10 +73,18 @@ public class EtkinlikKayitPanel extends JPanel {
                         t_etkinlikSuresiDakika.getText()
                         );
                 v_anaFrame.v_guiEtkinlik.bilgiMesajiniGoster("Kayıt İşlemi Başarılı", false);
+                reset();
             } catch (Exception ex) {
                 v_anaFrame.v_guiEtkinlik.hataMesajiniGoster("Kayıt işlemi başarısız",false);
             }
         }
+    }
+
+    protected void reset() {
+        t_etkinlikAdi.setText("");
+        t_etkinlikYeri.setText("");
+        t_etkinlikZamani.setText(new Timestamp(System.currentTimeMillis()).toString().substring(0,16));
+        t_etkinlikSuresiDakika.setText("");
     }
 
 }

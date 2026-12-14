@@ -21,6 +21,7 @@ public class EtkinlikListePanel extends JPanel {
     private JButton btn_KatilimciListesi;
     private JTextField t_baslangic = new JTextField(15);
     private JTextField t_bitis = new JTextField(15);
+    private JLabel l_title;
 
     private boolean isEditable=false;
     private boolean isKendiEtkinliklerim=false;
@@ -49,8 +50,8 @@ public class EtkinlikListePanel extends JPanel {
         JPanel west = new JPanel();
         JPanel east = new JPanel();
 
+        north.setPreferredSize(new Dimension(0, 200));
         south.setPreferredSize(new Dimension(0, 100));
-        north.setPreferredSize(new Dimension(0, 100));
         west.setPreferredSize(new Dimension(1, 0));
         east.setPreferredSize(new Dimension(1, 0));
 
@@ -75,7 +76,7 @@ public class EtkinlikListePanel extends JPanel {
 
     private void butonlariOlustur(){
         JPanel altPanel = new JPanel();
-        //altPanel.setLayout(new GridLayout(3,3));
+
         btn_EtkinligeKayitOl =new JButton("Seçilen Etkinliğe Kayıt Ol");
         btn_EtkinligeKayitOl.addActionListener(new EtkintigeKayitOlmaOlayDinleyicisi());
         btn_EtkinliktenCik =new JButton("Seçilen Etkinlikten Çık");
@@ -86,17 +87,25 @@ public class EtkinlikListePanel extends JPanel {
         btn_Sil.addActionListener(new EtkinlikSilOlayDinleyicisi());
         btn_KatilimciListesi=new JButton("Seçilen Etkinliğin Katılımcı Listesini Bas");
         btn_KatilimciListesi.addActionListener(new KatilimciListesiOlayDinleyicisi());
-        //v_anaFrame.bosHucreEkle(altPanel,3);
+
         altPanel.add(btn_Sil);
         altPanel.add(btn_EtkinliktenCik);
         altPanel.add(btn_EtkinligeKayitOl);
         altPanel.add(btn_Kaydet);
         altPanel.add(btn_KatilimciListesi);
-        //v_anaFrame.bosHucreEkle(altPanel,3);
+
         add(altPanel,BorderLayout.SOUTH);
     }
 
     private void tariheGoreSorgulamaButonunuOlustur(){
+        JPanel ustMainPanel = new JPanel();
+        ustMainPanel.setLayout(new GridLayout(2,1));
+
+        l_title = new JLabel("Başlık",SwingConstants.CENTER);
+        l_title.setFont( new Font("Arial", Font.BOLD, 20) );
+        l_title.setForeground(Color.BLUE);
+        ustMainPanel.add(l_title);
+
         JPanel ustPanel = new JPanel();
         JLabel l_baslangic=new JLabel("Başlangıç(yyyy-aa-gg ss:dd):");
         JLabel l_bitis=new JLabel("Bitiş(yyyy-aa-gg ss:dd):");
@@ -109,7 +118,9 @@ public class EtkinlikListePanel extends JPanel {
         ustPanel.add(l_bitis);
         ustPanel.add(t_bitis);
         ustPanel.add(btn_sorgula);
-        add(ustPanel,BorderLayout.NORTH);
+        ustMainPanel.add(ustPanel);
+
+        add(ustMainPanel,BorderLayout.NORTH);
     }
 
     protected void tarihleriResetle(){
@@ -117,6 +128,10 @@ public class EtkinlikListePanel extends JPanel {
         String bitis = new Timestamp(System.currentTimeMillis()+1000L*60*60*24*30*3).toString().substring(0,10)+" 00:00";
         t_baslangic.setText(baslangic);
         t_bitis.setText(bitis);
+    }
+
+    protected void setTitle(String p_title){
+        l_title.setText(p_title);
     }
 
     protected void tabloVerileriniGuncelle(){

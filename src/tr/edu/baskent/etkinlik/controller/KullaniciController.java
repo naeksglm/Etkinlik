@@ -1,17 +1,10 @@
 package tr.edu.baskent.etkinlik.controller;
 
-import tr.edu.baskent.etkinlik.model.DBKullaniciModelAbstract;
 import tr.edu.baskent.etkinlik.model.KullaniciModel;
 
 public class KullaniciController {
 
-    //private DBKullaniciModelAbstract v_dbKullaniciModel;
-
     public KullaniciController(){}
-
-    /*public KullaniciController(DBKullaniciModelAbstract p_dbKullaniciModel){
-        v_dbKullaniciModel =p_dbKullaniciModel;
-    }*/
 
     public void yeniKullaniciKaydet(KullaniciModel p_kullaniciModel) throws Exception {
         KullaniciModel.ekle(p_kullaniciModel);

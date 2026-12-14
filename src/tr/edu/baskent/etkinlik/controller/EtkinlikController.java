@@ -7,17 +7,7 @@ import java.util.ArrayList;
 
 public class EtkinlikController {
 
-    //private DBEtkinlikModelAbstract v_dbEtkinlikModel;
-    //private DBKullaniciModelAbstract v_dbKullaniciModel;
-
-    public EtkinlikController() {
-    }
-    /*
-    public EtkinlikController(DBEtkinlikModelAbstract p_dbEtkinlikModel, DBKullaniciModelAbstract p_dbKullaniciModel){
-        this.v_dbEtkinlikModel = p_dbEtkinlikModel;
-        this.v_dbKullaniciModel = p_dbKullaniciModel;
-    }
-    */
+    public EtkinlikController() {}
 
     public String[][] etkinlikListele(String p_baslangic, String p_bitis){
         Timestamp t1=null,t2=null;
@@ -83,7 +73,7 @@ public class EtkinlikController {
         KullaniciModel k = KullaniciModel.sorgulaKullanici(p_kullaniciAdi);
         if(k==null)
             throw new Exception("Kullanıcı sistemde tanımlı değil");
-        EtkinlikModel e = KullaniciModel.sorgula(Integer.parseInt(p_etkinlikId));
+        EtkinlikModel e = EtkinlikModel.sorgula(Integer.parseInt(p_etkinlikId));
         if(e==null)
             throw new Exception("Etkinlik sistemde tanımlı değil");
         e.katilimciSil(p_kullaniciAdi);

@@ -133,6 +133,7 @@ public class AnaFrame extends JFrame {
     private class EtkinlikKayitMenuOlayDinleyicisi implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent p_actionEvent) {
+            v_etkinlikKayitPanel.reset();
             menuAc(v_etkinlikKayitPanel);
         }
     }
@@ -146,6 +147,7 @@ public class AnaFrame extends JFrame {
             v_etkinlikListePanel.setKatilimciListesiBasma(false);
             v_etkinlikListePanel.tarihleriResetle();
             v_etkinlikListePanel.tabloVerileriniGuncelle();
+            v_etkinlikListePanel.setTitle("ETKİNLİK GÜNCELLEME / SİLME");
             menuAc(v_etkinlikListePanel);
         }
     }
@@ -159,6 +161,7 @@ public class AnaFrame extends JFrame {
             v_etkinlikListePanel.setKatilimciListesiBasma(false);
             v_etkinlikListePanel.tarihleriResetle();
             v_etkinlikListePanel.tabloVerileriniGuncelle();
+            v_etkinlikListePanel.setTitle("KAYITLI OLDUĞUM ETKİNLİKLER");
             menuAc(v_etkinlikListePanel);
         }
     }
@@ -172,6 +175,7 @@ public class AnaFrame extends JFrame {
             v_etkinlikListePanel.setKatilimciListesiBasma(false);
             v_etkinlikListePanel.tarihleriResetle();
             v_etkinlikListePanel.tabloVerileriniGuncelle();
+            v_etkinlikListePanel.setTitle("ETKİNLİĞE KAYIT OLMA");
             menuAc(v_etkinlikListePanel);
         }
     }
@@ -185,6 +189,7 @@ public class AnaFrame extends JFrame {
             v_etkinlikListePanel.setKatilimciListesiBasma(true);
             v_etkinlikListePanel.tarihleriResetle();
             v_etkinlikListePanel.tabloVerileriniGuncelle();
+            v_etkinlikListePanel.setTitle("KATILIMCI LİSTESİ ALMA");
             menuAc(v_etkinlikListePanel);
         }
     }
