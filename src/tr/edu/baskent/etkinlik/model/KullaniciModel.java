@@ -2,7 +2,7 @@ package tr.edu.baskent.etkinlik.model;
 
 import java.util.ArrayList;
 
-public class KullaniciModel {
+public class KullaniciModel extends ModelAbstract{
 
     private String kullaniciAdi = null;
     private String adi =null;
@@ -19,6 +19,10 @@ public class KullaniciModel {
         rol=p_rol;
     }
 
+    @Override
+    public String getModelName() {
+        return "Kullanıcı Modeli";
+    }
 
     public int getRol() {
         return rol;
@@ -44,29 +48,29 @@ public class KullaniciModel {
         return sifre;
     }
 
-    //Veriler ve Sorgular
-    protected static final ArrayList<KullaniciModel> data=new ArrayList<>();
+    //Sorgular
 
     public static void ekle(KullaniciModel p_kullaniciModel) throws Exception{
-        KullaniciModel k2 = sorgulaKullanici(p_kullaniciModel.getKullaniciAdi());
+        KullaniciModel k2 = sorgula(p_kullaniciModel.getKullaniciAdi());
         if(k2 != null)
             throw new Exception(p_kullaniciModel.getKullaniciAdi()+" TC nolu kullanici sistemde zaten tanımlı.");
         data.add(p_kullaniciModel);
     }
 
     public static void sil(KullaniciModel p_kullaniciModel) throws Exception{
-        KullaniciModel k2 = sorgulaKullanici(p_kullaniciModel.getKullaniciAdi());
+        KullaniciModel k2 = sorgula(p_kullaniciModel.getKullaniciAdi());
         if(k2 == null)
             throw new Exception(p_kullaniciModel.getKullaniciAdi()+" TC nolu kullanici sistemde tanımlı değil.");
         data.remove(p_kullaniciModel);
     }
 
-    public static ArrayList<KullaniciModel> sorgulaTumKullanici(){
+    public static ArrayList<KullaniciModel> sorgula(){
         return data;
     }
 
-    public static KullaniciModel sorgulaKullanici(String p_kullaniciAdi){
-        for (KullaniciModel k2 : data) {
+    public static KullaniciModel sorgula(String p_kullaniciAdi){
+        for (Object o : data) {
+            KullaniciModel k2 = (KullaniciModel) o;
             if(k2.getKullaniciAdi().equals(p_kullaniciAdi)) {
                 return k2;
             }

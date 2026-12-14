@@ -60,7 +60,7 @@ public class EtkinlikController {
     }
 
     public void etkinligeKayitOl(String p_etkinlikId, String p_kullaniciAdi) throws Exception{
-        KullaniciModel k = KullaniciModel.sorgulaKullanici(p_kullaniciAdi);
+        KullaniciModel k = KullaniciModel.sorgula(p_kullaniciAdi);
         if(k==null)
             throw new Exception("Kullanıcı sistemde tanımlı değil");
         EtkinlikModel e = EtkinlikModel.sorgula(Integer.parseInt(p_etkinlikId));
@@ -70,7 +70,7 @@ public class EtkinlikController {
     }
 
     public void etkinliktenCik(String p_etkinlikId, String p_kullaniciAdi) throws Exception{
-        KullaniciModel k = KullaniciModel.sorgulaKullanici(p_kullaniciAdi);
+        KullaniciModel k = KullaniciModel.sorgula(p_kullaniciAdi);
         if(k==null)
             throw new Exception("Kullanıcı sistemde tanımlı değil");
         EtkinlikModel e = EtkinlikModel.sorgula(Integer.parseInt(p_etkinlikId));

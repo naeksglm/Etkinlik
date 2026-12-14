@@ -11,7 +11,7 @@ public class KullaniciController {
     }
 
     public boolean kimlikDogrula(String p_kullaniciAdi, String p_sifre) {
-        KullaniciModel kullaniciModel = KullaniciModel.sorgulaKullanici(p_kullaniciAdi);
+        KullaniciModel kullaniciModel = KullaniciModel.sorgula(p_kullaniciAdi);
         if(kullaniciModel==null) return false;
         if(kullaniciModel.getSifre().equals(p_sifre)){
             return true;
@@ -21,12 +21,12 @@ public class KullaniciController {
     }
 
     public String adiSoyadi(String p_kullaniciAdi){
-        KullaniciModel kullaniciModel= KullaniciModel.sorgulaKullanici(p_kullaniciAdi);
+        KullaniciModel kullaniciModel= KullaniciModel.sorgula(p_kullaniciAdi);
         return kullaniciModel.getAdi()+" "+kullaniciModel.getSoyadi();
     }
 
     public int rolu(String p_kullaniciAdi){
-        KullaniciModel kullaniciModel= KullaniciModel.sorgulaKullanici(p_kullaniciAdi);
+        KullaniciModel kullaniciModel= KullaniciModel.sorgula(p_kullaniciAdi);
         return kullaniciModel.getRol();
     }
 }

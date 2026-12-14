@@ -3,8 +3,7 @@ package tr.edu.baskent.etkinlik.model;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 
-public class EtkinlikModel {
-    private static int ETKINLIK_ID_SAYACI=0;
+public class EtkinlikModel  extends ModelAbstract {
 
     private int etkinlikId=-1;
     private String etkinlikAdi;
@@ -18,12 +17,16 @@ public class EtkinlikModel {
             String p_etkinlikYeri,
             Timestamp p_etkinlikZamani,
             int p_etkinlikSuresiDakika) {
-        ETKINLIK_ID_SAYACI++;
-        etkinlikId=ETKINLIK_ID_SAYACI;
+        etkinlikId=getId();
         etkinlikAdi=p_etkinlikAdi;
         etkinlikYeri=p_etkinlikYeri;
         etkinlikZamani=p_etkinlikZamani;
         etkinlikSuresiDakika=p_etkinlikSuresiDakika;
+    }
+
+    @Override
+    public String getModelName() {
+        return "Etkinlik Modeli";
     }
 
     public int getEtkinlikId() {
@@ -92,10 +95,10 @@ public class EtkinlikModel {
 
 
     // Veriler ve Sorgular
-    private static final ArrayList<EtkinlikModel> data=new ArrayList<EtkinlikModel>();
 
     public static void ekle(EtkinlikModel p_etkinlikModel) throws Exception{
-        for (EtkinlikModel e2 : data) {
+        for (Object o : data) {
+            EtkinlikModel e2 = (EtkinlikModel) o;
             if(e2.getEtkinlikId()==p_etkinlikModel.getEtkinlikId()) {
                 throw new Exception(p_etkinlikModel.getEtkinlikId()+"+ nolu etkinlik zaten tanımlı");
             }
@@ -104,7 +107,8 @@ public class EtkinlikModel {
     }
 
     public static void guncelle(EtkinlikModel p_etkinlikModel) throws Exception{
-        for (EtkinlikModel e2 : data) {
+        for (Object o : data) {
+            EtkinlikModel e2 = (EtkinlikModel) o;
             if(e2.getEtkinlikId()==p_etkinlikModel.getEtkinlikId()) {
                 data.set(data.indexOf(e2),p_etkinlikModel);
             }
@@ -113,7 +117,8 @@ public class EtkinlikModel {
     }
 
     public static void sil(EtkinlikModel p_etkinlikModel)  throws Exception {
-        for (EtkinlikModel e2 : data) {
+        for (Object o : data) {
+            EtkinlikModel e2 = (EtkinlikModel) o;
             if(e2.getEtkinlikId()==p_etkinlikModel.getEtkinlikId()) {
                 data.remove(e2);
                 return;
@@ -127,7 +132,8 @@ public class EtkinlikModel {
         ArrayList<EtkinlikModel> returnList = new ArrayList<EtkinlikModel>();
         if(p_baslangic.after(p_bitis))
             return returnList;
-        for (EtkinlikModel e : data){
+        for (Object o : data) {
+            EtkinlikModel e = (EtkinlikModel) o;
             if(
                     (e.getEtkinlikZamani().equals(p_baslangic) || e.getEtkinlikZamani().after(p_baslangic))
                             && (e.getEtkinlikZamani().equals(p_bitis) || e.getEtkinlikZamani().before(p_bitis))
@@ -143,7 +149,8 @@ public class EtkinlikModel {
     }
 
     public static EtkinlikModel sorgula(int p_etkinlikId){
-        for (EtkinlikModel e : data) {
+        for (Object o : data) {
+            EtkinlikModel e = (EtkinlikModel) o;
             if(e.getEtkinlikId()==p_etkinlikId) {
                 return e;
             }
@@ -152,7 +159,8 @@ public class EtkinlikModel {
     }
 
     public static ArrayList<KullaniciModel> sorgulaKatilimciListesi(EtkinlikModel p_etkinlikModel){
-        for (EtkinlikModel e2 : data) {
+        for (Object o : data) {
+            EtkinlikModel e2 = (EtkinlikModel) o;
             if(e2.getEtkinlikId()==p_etkinlikModel.getEtkinlikId()) {
                 return e2.getKatilimciListesi();
             }
@@ -198,7 +206,8 @@ public class EtkinlikModel {
 
     public static int sorgulaToplamAktifKatilimciAdedi() {
         int toplam=0;
-        for (EtkinlikModel e : data){
+        for (Object o : data) {
+            EtkinlikModel e = (EtkinlikModel) o;
             ArrayList<KullaniciModel> katilimciListesi = e.getKatilimciListesi();
             toplam += katilimciListesi.size();
         }
